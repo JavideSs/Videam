@@ -42,6 +42,7 @@ namespace videam::ui {
 
         Bind(wxEVT_BUTTON, &MainFrame::OnAddSelected, this, ui::ids::addSelectedStreams);
         Bind(wxEVT_BUTTON, &MainFrame::OnRemoveSelected, this, ui::ids::removeSelectedTracks);
+        Bind(wxEVT_BUTTON, &MainFrame::OnOutputTableExpanded, this, ui::ids::outputTableExpandedBase, ui::ids::outputTableExpandedBase + outputControls_.tables.size()-1);
 
         Bind(wxEVT_THREAD, &MainFrame::OnCompositionWritingStarted, this, ui::ids::compositionWritingStarted);
         Bind(wxEVT_THREAD, &MainFrame::OnCompositionOperationCompleted, this, ui::ids::compositionOperationCompleted);
@@ -261,6 +262,12 @@ namespace videam::ui {
         const auto* selectedRowData = selectedTable->GetRowData(event.GetIndex());
         if (selectedRowData && !selectedRowData->metadataType)
             DeselectOtherOutputSelections(selectedTable);
+    }
+
+    void MainFrame::OnOutputTableExpanded(wxCommandEvent& event)
+    {
+        const auto tableIndex = static_cast<std::size_t>(event.GetId() - ui::ids::outputTableExpandedBase);
+        ExpandOutputTable(tableIndex);
     }
 
     void MainFrame::OnOutputTablesContextMenu(wxListEvent& event)

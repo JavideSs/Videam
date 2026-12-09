@@ -83,16 +83,16 @@ namespace videam::ui {
             wxPLURAL("%zu available stream", "%zu available streams", streamCount),
             streamCount
         );
-        sourceGroupLabel_->SetLabel(WxFormat(_("%s, %s"), filesText, streamsText));
+        sourceControls_.groupLabel->SetLabel(WxFormat(_("%s, %s"), filesText, streamsText));
 
-        sourceTree_->DeleteAllItems();
+        sourceControls_.tree->DeleteAllItems();
 
-        const wxTreeItemId rootItem = sourceTree_->AddRoot(wxEmptyString);
+        const wxTreeItemId rootItem = sourceControls_.tree->AddRoot(wxEmptyString);
         if (!rootItem.IsOk())
             return;
 
         for (const auto& path : mediaFiles) {
-            const wxTreeItemId fileItem = sourceTree_->AppendItem(
+            const wxTreeItemId fileItem = sourceControls_.tree->AppendItem(
                 rootItem,
                 wxFileName(ui::toWxString(path)).GetFullName(),
                 -1, -1,
@@ -101,13 +101,13 @@ namespace videam::ui {
             if (!fileItem.IsOk())
                 continue;
 
-            wxFont fileFont = sourceTree_->GetFont();
+            wxFont fileFont = sourceControls_.tree->GetFont();
             fileFont.SetWeight(wxFONTWEIGHT_BOLD);
             fileFont.SetStyle(wxFONTSTYLE_ITALIC);
-            sourceTree_->SetItemFont(fileItem, fileFont);
+            sourceControls_.tree->SetItemFont(fileItem, fileFont);
 
             for (const auto* stream : mediaLibrary_.streamsFor(path)) {
-                const wxTreeItemId streamItem = sourceTree_->AppendItem(
+                const wxTreeItemId streamItem = sourceControls_.tree->AppendItem(
                     fileItem,
                     WxFormat(_("Stream %d %s"), stream->index, ui::toWxString(" · ") + ui::mediaTypeLabel(stream->type)),
                     -1, -1,
@@ -116,49 +116,50 @@ namespace videam::ui {
                 if (!streamItem.IsOk())
                     continue;
 
-                wxFont streamFont = sourceTree_->GetFont();
+                wxFont streamFont = sourceControls_.tree->GetFont();
                 streamFont.SetWeight(wxFONTWEIGHT_BOLD);
-                sourceTree_->SetItemFont(streamItem, streamFont);
+                sourceControls_.tree->SetItemFont(streamItem, streamFont);
 
-                sourceTree_->AppendItem(
+                sourceControls_.tree->AppendItem(
                     streamItem,
                     WxFormat(_("Codec: %s"), stream->codec),
                     -1, -1,
                     new ui::SourceTreeItemData(ui::SourceItemDataType::StreamMetadata)
                 );
-                sourceTree_->AppendItem(
+                sourceControls_.tree->AppendItem(
                     streamItem,
                     WxFormat(_("Details: %s"), stream->details),
                     -1, -1,
                     new ui::SourceTreeItemData(ui::SourceItemDataType::StreamMetadata)
                 );
-                sourceTree_->AppendItem(
+                sourceControls_.tree->AppendItem(
                     streamItem,
                     WxFormat(_("Default: %s"), stream->isDefault ? _("Yes") : _("No")),
                     -1, -1,
                     new ui::SourceTreeItemData(ui::SourceItemDataType::StreamMetadata)
                 );
-                sourceTree_->AppendItem(
+                sourceControls_.tree->AppendItem(
                     streamItem,
                     WxFormat(_("Language: %s"), stream->language),
                     -1, -1,
                     new ui::SourceTreeItemData(ui::SourceItemDataType::StreamMetadata)
                 );
-                sourceTree_->AppendItem(
+                sourceControls_.tree->AppendItem(
                     streamItem,
                     WxFormat(_("Title: %s"), stream->title),
                     -1, -1,
                     new ui::SourceTreeItemData(ui::SourceItemDataType::StreamMetadata)
                 );
             }
-            sourceTree_->Expand(fileItem);
+            sourceControls_.tree->Expand(fileItem);
         }
     }
 
     void MainFrame::RefreshOutputTables()
     {
-        for (std::size_t tableIndex = 0; tableIndex < outputTables_.size(); ++tableIndex) {
-            auto* table = outputTables_[tableIndex];
+        for (std::size_t tableIndex = 0; tableIndex < outputControls_.tables.size(); ++tableIndex) {
+            auto& output = outputControls_.tables[tableIndex];
+            auto* table = output.table;
             if (!table->ClearRows())
                 return;
 
@@ -173,18 +174,18 @@ namespace videam::ui {
                 }
             }
 
-            outputTypeLabels_[tableIndex]->SetLabel(
+            output.typeLabel->SetLabel(
                 ui::mediaTypeLabel(mediaType)
                     + WxFormat(_(" (%zu)"), tracksInType.size())
             );
-            outputTypeLabels_[0]->GetParent()->Layout();
+            outputControls_.tables[0].table->GetParent()->Layout();
 
-            outputDefaultLabels_[tableIndex]->SetLabel(
+            output.defaultLabel->SetLabel(
                 defaultIndex < tracksInType.size()
                     ? WxFormat(_("Stream %zu default"), composition_.trackIndex(mediaType, defaultIndex))
                     : _("No default")
             );
-            outputDefaultLabels_[0]->GetParent()->Layout();
+            outputControls_.tables[0].table->GetParent()->Layout();
 
             for (std::size_t index = 0; index < tracksInType.size(); ++index) {
                 const auto& track = tracksInType[index];
@@ -232,20 +233,41 @@ namespace videam::ui {
         }
     }
 
+    void MainFrame::ExpandOutputTable(std::size_t selectedTableIndex)
+    {
+        outputControls_.expandedTable = outputControls_.expandedTable == static_cast<int>(selectedTableIndex) ? -1 : selectedTableIndex;
+
+        for (std::size_t tableIndex = 0; tableIndex < outputControls_.tables.size(); ++tableIndex) {
+            const bool expanded = outputControls_.expandedTable < 0 || tableIndex == static_cast<std::size_t>(outputControls_.expandedTable);
+
+            auto* groupItem = outputControls_.columnSizer->GetItem(tableIndex);
+            groupItem->GetSizer()->Show(outputControls_.tables[tableIndex].table, expanded);
+            groupItem->SetProportion(expanded ? 1 : 0);
+            outputControls_.tables[tableIndex].expandButton->SetLabel(ui::toWxString(expanded ? "▴" : "▾"));
+            outputControls_.tables[tableIndex].expandButton->SetToolTip(
+                outputControls_.expandedTable < 0
+                    ? _("Show only this section")
+                    : expanded ? _("Show all sections") : _("Expand this section")
+            );
+        }
+
+        outputControls_.tables[0].table->GetParent()->Layout();
+    }
+
     std::vector<const media::MediaStream*> MainFrame::SelectedSourceStreams() const
     {
         std::vector<const media::MediaStream*> selectedStreams;
         wxArrayTreeItemIds selectedItems;
-        sourceTree_->GetSelections(selectedItems);
+        sourceControls_.tree->GetSelections(selectedItems);
         for (const wxTreeItemId item : selectedItems) {
-            if (const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceTree_->GetItemData(item))) {
+            if (const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(item))) {
                 if (itemData->type == ui::SourceItemDataType::MediaFile) {
                     const auto streamsInMediaFile = mediaLibrary_.streamsFor(itemData->mediaFile);
                     selectedStreams.insert(selectedStreams.end(), streamsInMediaFile.begin(), streamsInMediaFile.end());
                 }
                 else if (itemData->type == ui::SourceItemDataType::Stream) {
-                    const wxTreeItemId fileItem = sourceTree_->GetItemParent(item);
-                    const auto* fileData = dynamic_cast<ui::SourceTreeItemData*>(sourceTree_->GetItemData(fileItem));
+                    const wxTreeItemId fileItem = sourceControls_.tree->GetItemParent(item);
+                    const auto* fileData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(fileItem));
                     for (const auto* stream : mediaLibrary_.streamsFor(fileData->mediaFile))
                         if (stream->index == itemData->streamIndex) {
                             selectedStreams.push_back(stream);
@@ -262,8 +284,8 @@ namespace videam::ui {
     {
         std::vector<std::pair<media::MediaType, std::size_t>> selectedTracks;
 
-        for (std::size_t tableIndex = 0; tableIndex < outputTables_.size(); ++tableIndex) {
-            auto* table = outputTables_[tableIndex];
+        for (std::size_t tableIndex = 0; tableIndex < outputControls_.tables.size(); ++tableIndex) {
+            auto* table = outputControls_.tables[tableIndex].table;
             long row = -1;
             while ((row = table->GetNextItem(row, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED)) != -1) {
                 const auto* rowData = table->GetRowData(row);
@@ -280,15 +302,16 @@ namespace videam::ui {
         if (!selectedItem.IsOk())
             return;
 
-        const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceTree_->GetItemData(selectedItem));
-        if (itemData && itemData->type == ui::SourceItemDataType::StreamMetadata && sourceTree_->IsSelected(selectedItem))
-            sourceTree_->UnselectItem(selectedItem);
+        const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(selectedItem));
+        if (itemData && itemData->type == ui::SourceItemDataType::StreamMetadata && sourceControls_.tree->IsSelected(selectedItem))
+            sourceControls_.tree->UnselectItem(selectedItem);
     }
 
     void MainFrame::DeselectOtherOutputSelections(ui::OutputTable* selectedTable)
     {
-        for (auto* table : outputTables_)
-            if (table != selectedTable) {
+        for (const auto& output : outputControls_.tables)
+            if (output.table != selectedTable) {
+                auto* table = output.table;
                 long row = -1;
                 while ((row = table->GetNextItem(row, wxLIST_NEXT_ALL, wxLIST_STATE_SELECTED)) != -1)
                     table->SetItemState(row, 0, wxLIST_STATE_SELECTED);
@@ -300,10 +323,10 @@ namespace videam::ui {
         if (!item.IsOk())
             return nullptr;
 
-        const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceTree_->GetItemData(item));
-        if (itemData && itemData->type != ui::SourceItemDataType::StreamMetadata && !sourceTree_->IsSelected(item)) {
-            sourceTree_->UnselectAll();
-            sourceTree_->SelectItem(item);
+        const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(item));
+        if (itemData && itemData->type != ui::SourceItemDataType::StreamMetadata && !sourceControls_.tree->IsSelected(item)) {
+            sourceControls_.tree->UnselectAll();
+            sourceControls_.tree->SelectItem(item);
         }
 
         return itemData;

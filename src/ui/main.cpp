@@ -95,9 +95,9 @@ namespace videam::ui {
         // : Source column
         auto* sourceColumn = new wxStaticBoxSizer(wxVERTICAL, panel, _("Available media files and streams"));
         compositionArea->Add(sourceColumn, 1, wxEXPAND | wxRIGHT, FromDIP(5));
-        sourceGroupLabel_ = sourceColumn->GetStaticBox();
-        sourceTree_ = CreateSourceTree(panel);
-        sourceColumn->Add(sourceTree_, 1, wxEXPAND | wxALL, FromDIP(5));
+        sourceControls_.groupLabel = sourceColumn->GetStaticBox();
+        sourceControls_.tree = CreateSourceTree(panel);
+        sourceColumn->Add(sourceControls_.tree, 1, wxEXPAND | wxALL, FromDIP(5));
 
         // : Transfer buttons column
         auto* transferColumn = new wxBoxSizer(wxVERTICAL);
@@ -112,20 +112,24 @@ namespace videam::ui {
         transferColumn->AddStretchSpacer(1);
 
         // : Output column
-        auto* outputColumn = new wxStaticBoxSizer(wxVERTICAL, panel, _("Final composition"));
-        compositionArea->Add(outputColumn, 1, wxEXPAND | wxLEFT, FromDIP(5));
-        for (std::size_t i = 0; i < outputTypeLabels_.size(); ++i) {
+        outputControls_.columnSizer = new wxStaticBoxSizer(wxVERTICAL, panel, _("Final composition"));
+        compositionArea->Add(outputControls_.columnSizer, 1, wxEXPAND | wxLEFT, FromDIP(5));
+        for (std::size_t i = 0; i < outputControls_.tables.size(); ++i) {
+            auto& output = outputControls_.tables[i];
             auto* outputGroup = new wxBoxSizer(wxVERTICAL);
-            outputColumn->Add(outputGroup, 1, wxEXPAND | wxALL, FromDIP(5));
+            outputControls_.columnSizer->Add(outputGroup, 1, wxEXPAND | wxALL, FromDIP(5));
             auto* groupHeader = new wxBoxSizer(wxHORIZONTAL);
             outputGroup->Add(groupHeader, 0, wxEXPAND);
-            outputTypeLabels_[i] = new wxStaticText(panel, wxID_ANY, ui::mediaTypeLabel(media::mediaTypeFor(i)));
-            groupHeader->Add(outputTypeLabels_[i], 0);
+            output.expandButton = new wxButton(panel, ui::ids::outputTableExpandedBase + i, ui::toWxString("▴"), wxDefaultPosition, wxDefaultSize, wxBU_EXACTFIT);
+            groupHeader->Add(output.expandButton, 0, wxALIGN_CENTER_VERTICAL | wxRIGHT, FromDIP(5));
+            output.expandButton->SetToolTip(_("Show only this section"));
+            output.typeLabel = new wxStaticText(panel, wxID_ANY, ui::mediaTypeLabel(media::mediaTypeFor(i)));
+            groupHeader->Add(output.typeLabel, 0, wxALIGN_CENTER_VERTICAL);
             groupHeader->AddStretchSpacer(1);
-            outputDefaultLabels_[i] = new wxStaticText(panel, wxID_ANY, wxEmptyString);
-            groupHeader->Add(outputDefaultLabels_[i], 0);
-            outputTables_[i] = CreateOutputTable(panel, i);
-            outputGroup->Add(outputTables_[i], 1, wxEXPAND);
+            output.defaultLabel = new wxStaticText(panel, wxID_ANY, wxEmptyString);
+            groupHeader->Add(output.defaultLabel, 0, wxALIGN_CENTER_VERTICAL);
+            output.table = CreateOutputTable(panel, i);
+            outputGroup->Add(output.table, 1, wxEXPAND);
         }
 
         BindEvents();
