@@ -1,0 +1,560 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 00:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: D:/Proyectos/Videam/include/ui/streamDataWx.h:19
+msgid "Video"
+msgstr ""
+
+#: D:/Proyectos/Videam/include/ui/streamDataWx.h:20
+msgid "Audio"
+msgstr ""
+
+#: D:/Proyectos/Videam/include/ui/streamDataWx.h:21
+msgid "Subtitles"
+msgstr ""
+
+#: D:/Proyectos/Videam/include/ui/streamDataWx.h:22
+msgid "Other"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:22
+msgid "No output path was specified for the project."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:53
+msgid "Could not write the project file."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:72
+msgid "This is not a compatible Videam project file."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:79
+msgid "The project does not contain a valid media file list."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:86
+msgid "The project contains an invalid media file path."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:99
+msgid "The project does not have a valid track composition."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:117
+msgid "The project contains a track with invalid metadata."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/document/fileconfig.cpp:127
+msgid "The project contains a track that does not match its media files."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/composition.cpp:88
+#, c-format
+msgid "Track \"%s:%ld\" is already in the composition."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:45
+msgid "The output file matches a source file."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:49
+#, c-format
+msgid "Could not check whether the output file matches a source file: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:144
+#, c-format
+msgid "The codec '%s' is not supported."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:176
+msgid "Could not prepare the output format."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:229
+#, c-format
+msgid " Could not remove the incomplete file '%s': %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:291
+msgid "Out of memory while allocating a media packet."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:306
+msgid "The stream does not exist in the file."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:313
+msgid "The stream type does not match the saved type."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:317
+msgid "The stream is already in the composition."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:323
+msgid "Out of memory while creating the output stream."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:416
+#, c-format
+msgid "Could not reconstruct timestamps for video stream '%s:%zu'."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:474
+msgid "The file contains a packet with an invalid stream index."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:495
+msgid "The composition contains no streams."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:504
+#, c-format
+msgid "Could not prepare the output file: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:515
+#, c-format
+msgid "Could not open source file '%s': %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:524
+#, c-format
+msgid "Could not prepare stream '%s': %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:531
+#, c-format
+msgid "Could not write the output file header: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:542
+#, c-format
+msgid "Could not read source file '%s': %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:557
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:565
+#: D:/Proyectos/Videam/src/media/lib/composer.cpp:572
+#, c-format
+msgid "Could not write the output file: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/probe.cpp:102
+msgid "Bitmap"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/lib/probe.cpp:104
+msgid "Text"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/library.cpp:40
+#, c-format
+msgid "The file \"%s\" is already in the library."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/media/library.cpp:48
+#, c-format
+msgid "The file \"%s\" contains no media streams."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:18
+#: D:/Proyectos/Videam/src/ui/actions.cpp:63
+#: D:/Proyectos/Videam/src/ui/actions.cpp:75
+msgid "Could not add"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:39
+msgid "The file is not in the library."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:40
+#: D:/Proyectos/Videam/src/ui/actions.cpp:98
+msgid "Could not remove"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:62
+msgid "Select a file or track from the library."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:97
+msgid "Select one or more tracks from the composition."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:154
+msgid "Preview failed"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:161
+msgid "preview"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:173
+msgid "Export failed"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:181
+msgid "The file was created successfully."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/actions.cpp:182
+msgid "Export complete"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:68
+msgid "Open Videam project"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:70
+#: D:/Proyectos/Videam/src/ui/project.cpp:84
+msgid "Videam projects (*.vproj)|*.vproj"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:114
+msgid ""
+"\n"
+"wxWidgets version: "
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:116
+msgid ""
+"\n"
+"FFmpeg version: "
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:133
+msgid "Could not save the language preference."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:134
+#: D:/Proyectos/Videam/src/ui/binds.cpp:143
+#: D:/Proyectos/Videam/src/ui/main.cpp:40
+#: D:/Proyectos/Videam/src/ui/view.cpp:217
+msgid "Language"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:142
+msgid "Restart Videam to apply the language change."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:152
+#: D:/Proyectos/Videam/src/ui/main.cpp:74
+msgid "Add media files"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:154
+msgid "All files (*.*)|*.*"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:180
+msgid "Save composition"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:182
+msgid "composition"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:184
+msgid "Matroska (*.mkv)|*.mkv|"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:232
+msgid "Add to composition"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:238
+msgid "Remove from available media files"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:243
+msgid "Show in file manager"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:246
+msgid "folder"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:248
+msgid "Open"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:251
+msgid "file"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:277
+msgid "Set as default"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:287
+msgid "Remove from composition"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:23
+msgid "Add at least one video track to the composition."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:24
+msgid "Could not compose"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:41
+msgid "Close the player that is using the current preview."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:42
+msgid "Preview in use"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:56
+msgid "Wait for the composition to finish."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:57
+msgid "Composition in progress"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:77
+#, c-format
+msgid "Could not open %s."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/helpers.cpp:78
+#: D:/Proyectos/Videam/src/ui/project.cpp:44
+msgid "Could not open"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:25
+msgid "File"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:26
+msgid "New project\tCtrl+N"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:27
+msgid "Open project\tCtrl+O"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:28
+msgid "Save project\tCtrl+S"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:29
+msgid "Save project as...\tCtrl+Shift+S"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:30
+msgid "Close project\tCtrl+W"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:32
+msgid "Add media files\tCtrl+I"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:33
+msgid "Compose and export\tCtrl+E"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:35
+msgid "Exit"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:38
+msgid "Settings"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:48
+msgid "Help"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:49
+#, c-format
+msgid "About %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:84
+msgid "Preview"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:86
+msgid "Create a temporary preview of the composition"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:87
+msgid "Compose and export"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:96
+msgid "Available media files and streams"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:106
+msgid "Add"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:108
+msgid "Add the selected files or streams"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:109
+msgid "Remove"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:111
+msgid "Remove the selected streams from the composition"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:115
+msgid "Final composition"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/project.cpp:21
+msgid "Do you want to save the project changes?"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/project.cpp:22
+msgid "Unsaved changes"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/project.cpp:66
+msgid "Could not save project"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/project.cpp:81
+msgid "Save Videam project"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:79
+#, c-format
+msgid "%zu media file"
+msgid_plural "%zu media files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:83
+#, c-format
+msgid "%zu available stream"
+msgid_plural "%zu available streams"
+msgstr[0] ""
+msgstr[1] ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:86
+#, c-format
+msgid "%s, %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:112
+#, c-format
+msgid "Stream %d %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:125
+#, c-format
+msgid "Codec: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:131
+#, c-format
+msgid "Details: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:137
+#, c-format
+msgid "Default: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:137
+#: D:/Proyectos/Videam/src/ui/view.cpp:212
+msgid "Yes"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:137
+#: D:/Proyectos/Videam/src/ui/view.cpp:212
+msgid "No"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:143
+#, c-format
+msgid "Language: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:149
+#, c-format
+msgid "Title: %s"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:178
+#, c-format
+msgid " (%zu)"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:184
+#, c-format
+msgid "Stream %zu default"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:185
+msgid "No default"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:193
+#, c-format
+msgid "Stream %zu"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:194
+#, c-format
+msgid "(Stream %d) "
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:199
+msgid "Codec"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:205
+msgid "Details"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:211
+msgid "Default"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:223
+msgid "Title"
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:374
+msgid "Composing preview..."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:374
+msgid "Composing..."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:382
+msgid "Generating preview..."
+msgstr ""
+
+#: D:/Proyectos/Videam/src/ui/view.cpp:382
+msgid "Exporting..."
+msgstr ""

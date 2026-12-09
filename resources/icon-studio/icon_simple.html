@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Videam icon artwork (simple)</title>
+    <style>
+        html, body {
+            width: 512px;
+            height: 512px;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+        }
+        svg { display: block; width: 512px; height: 512px; }
+    </style>
+</head>
+<body>
+    <!-- Videam (simple version): three bold streams flowing into a play button. Keep the viewBox at 512x512. -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+        <!-- Streams: video, audio, and subtitles -->
+        <g fill="none" stroke-width="92" stroke-linecap="round">
+            <path d="M58 142H270" stroke="#68e1d2"/>
+            <path d="M58 256H270" stroke="#43a9e8"/>
+            <path d="M58 370H270" stroke="#b58cff"/>
+        </g>
+
+        <!-- Play -->
+        <path d="M250 60 470 256 250 452Z" fill="#6b7280" stroke="#6b7280"
+              stroke-width="24" stroke-linejoin="round"/>
+    </svg>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Videam icon artwork</title>
+    <style>
+        html, body {
+            width: 512px;
+            height: 512px;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+        }
+        svg { display: block; width: 512px; height: 512px; }
+    </style>
+</head>
+<body>
+    <!-- Videam: video, audio, and subtitles feed into a single playback. Keep the viewBox at 512x512. -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+        <!-- VIDEO: film strip -->
+        <g fill="none" stroke="#68e1d2">
+            <circle cx="46" cy="88" r="34" fill="#68e1d2" stroke="none"/>
+            <path d="M46 60.5 C164.4 62 177 141.7 292 142.5" stroke-width="13"/>
+            <path d="M46 115.5 C140.3 116.1 159.4 196.9 292 197.5" stroke-width="13"/>
+            <path d="M46 88 C150 88 170 170 292 170" stroke-width="68"
+                  stroke-dasharray="42 36 28 36 28 36 400"/>
+        </g>
+
+        <!-- AUDIO: waveform -->
+        <path d="M28 236v40 M90 216v80 M152 228v56 M214 244v24"
+              fill="none" stroke="#43a9e8" stroke-width="32" stroke-linecap="round"/>
+
+        <!-- SUBTITLES: two lines -->
+        <g fill="none" stroke="#b58cff" stroke-width="30" stroke-linecap="round">
+            <path d="M27 404 C134 404 170 322 292 322" stroke-dasharray="110 48 400"/>
+            <path d="M27 444 C134 444 170 362 292 362" stroke-dasharray="62 48 400"/>
+        </g>
+
+        <!-- PLAY: solid triangle with one clip per track -->
+        <path d="M262 76 470 256 262 436Z" fill="#6b7280" stroke="#6b7280"
+              stroke-width="24" stroke-linejoin="round"/>
+        <g stroke-width="30" stroke-linecap="round" fill="none">
+            <path d="M288 204h52"  stroke="#68e1d2"/>
+            <path d="M288 256h104" stroke="#43a9e8"/>
+            <path d="M288 308h52"  stroke="#b58cff"/>
+        </g>
+    </svg>
+</body>
+</html>
