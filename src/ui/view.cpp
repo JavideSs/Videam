@@ -220,13 +220,13 @@ namespace videam::ui {
                 );
                 table->AppendRow(
                     _("Language"),
-                    ui::toWxString(track.stream.language),
+                    ui::toWxString(track.language),
                     ui::OutputTableItemData{ui::OutputTableItemDataMetadata::Language, index},
                     true
                 );
                 table->AppendRow(
                     _("Title"),
-                    ui::toWxString(track.stream.title),
+                    ui::toWxString(track.title),
                     ui::OutputTableItemData{ui::OutputTableItemDataMetadata::Title, index},
                     true
                 );
