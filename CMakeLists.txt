@@ -30,6 +30,10 @@ add_executable(Videam
     src/document/fileconfig.cpp
 )
 
+if(WIN32)
+    set_target_properties(Videam PROPERTIES WIN32_EXECUTABLE TRUE)
+endif()
+
 add_dependencies(Videam VideamTranslations)
 install(TARGETS Videam RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 

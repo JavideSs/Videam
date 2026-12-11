@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 12:59+0100\n"
+"POT-Creation-Date: 2026-12-11 17:15+0100\n"
 "PO-Revision-Date: 2026-12-06 00:00+0000\n"
 "Last-Translator: Javier Mellado Sánchez <javimelladoo@gmail.com>\n"
 "Language-Team: Spanish\n"
@@ -229,6 +229,17 @@ msgid "Videam projects (*.vproj)|*.vproj"
 msgstr "Proyectos Videam (*.vproj)|*.vproj"
 
 #: D:/Proyectos/Videam/src/ui/binds.cpp:116
+#, c-format
+msgid ""
+"Licensed under the GNU General Public License, version 3. You may "
+"redistribute and modify this program under its terms. It comes WITHOUT ANY "
+"WARRANTY. See LICENSE or %s for the full license."
+msgstr ""
+"Este programa está bajo la Licencia Pública General de GNU, versión 3. Puedes "
+"redistribuir y modificar este programa según sus términos. Se ofrece SIN "
+"NINGUNA GARANTÍA. Consulta LICENSE o %s para ver la licencia completa."
+
+#: D:/Proyectos/Videam/src/ui/binds.cpp:122
 msgid ""
 "\n"
 "wxWidgets version: "
@@ -236,7 +247,7 @@ msgstr ""
 "\n"
 "Versión de wxWidgets: "
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:118
+#: D:/Proyectos/Videam/src/ui/binds.cpp:124
 msgid ""
 "\n"
 "FFmpeg version: "
@@ -244,71 +255,71 @@ msgstr ""
 "\n"
 "Versión de FFmpeg: "
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:135
+#: D:/Proyectos/Videam/src/ui/binds.cpp:141
 msgid "Could not save the language preference."
 msgstr "No se pudo guardar la preferencia de idioma."
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:136
-#: D:/Proyectos/Videam/src/ui/binds.cpp:145
+#: D:/Proyectos/Videam/src/ui/binds.cpp:142
+#: D:/Proyectos/Videam/src/ui/binds.cpp:151
 #: D:/Proyectos/Videam/src/ui/main.cpp:40
 #: D:/Proyectos/Videam/src/ui/view.cpp:222
 msgid "Language"
 msgstr "Idioma"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:144
+#: D:/Proyectos/Videam/src/ui/binds.cpp:150
 msgid "Restart Videam to apply the language change."
 msgstr "Reinicia Videam para aplicar el cambio de idioma."
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:154
+#: D:/Proyectos/Videam/src/ui/binds.cpp:160
 #: D:/Proyectos/Videam/src/ui/main.cpp:74
 msgid "Add media files"
 msgstr "Añadir archivos multimedia"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:156
+#: D:/Proyectos/Videam/src/ui/binds.cpp:162
 msgid "All files (*.*)|*.*"
 msgstr "Todos los archivos (*.*)|*.*"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:182
+#: D:/Proyectos/Videam/src/ui/binds.cpp:188
 msgid "Save composition"
 msgstr "Guardar composición"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:184
+#: D:/Proyectos/Videam/src/ui/binds.cpp:190
 msgid "composition"
 msgstr "composición"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:186
+#: D:/Proyectos/Videam/src/ui/binds.cpp:192
 msgid "Matroska (*.mkv)|*.mkv|"
 msgstr "Matroska (*.mkv)|*.mkv|"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:253
+#: D:/Proyectos/Videam/src/ui/binds.cpp:259
 msgid "Add to composition"
 msgstr "Añadir a la composición"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:259
+#: D:/Proyectos/Videam/src/ui/binds.cpp:265
 msgid "Remove from available media files"
 msgstr "Quitar de los archivos multimedia disponibles"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:264
+#: D:/Proyectos/Videam/src/ui/binds.cpp:270
 msgid "Show in file manager"
 msgstr "Mostrar en el explorador"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:267
+#: D:/Proyectos/Videam/src/ui/binds.cpp:273
 msgid "folder"
 msgstr "la carpeta"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:269
+#: D:/Proyectos/Videam/src/ui/binds.cpp:275
 msgid "Open"
 msgstr "Abrir"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:272
+#: D:/Proyectos/Videam/src/ui/binds.cpp:278
 msgid "file"
 msgstr "el archivo"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:308
+#: D:/Proyectos/Videam/src/ui/binds.cpp:320
 msgid "Set as default"
 msgstr "Establecer como predeterminado"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:318
+#: D:/Proyectos/Videam/src/ui/binds.cpp:330
 msgid "Remove from composition"
 msgstr "Quitar de la composición"
 
@@ -567,18 +578,18 @@ msgstr "Mostrar todas las secciones"
 msgid "Expand this section"
 msgstr "Expandir esta sección"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:500
+#: D:/Proyectos/Videam/src/ui/view.cpp:505
 msgid "Composing preview..."
 msgstr "Componiendo previsualización…"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:500
+#: D:/Proyectos/Videam/src/ui/view.cpp:505
 msgid "Composing..."
 msgstr "Componiendo…"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:508
+#: D:/Proyectos/Videam/src/ui/view.cpp:513
 msgid "Generating preview..."
 msgstr "Generando previsualización…"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:508
+#: D:/Proyectos/Videam/src/ui/view.cpp:513
 msgid "Exporting..."
 msgstr "Exportando…"

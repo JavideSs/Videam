@@ -111,6 +111,12 @@ namespace videam::ui {
         wxAboutDialogInfo information;
         information.SetName(ui::toWxString(VIDEAM_NAME));
         information.SetVersion(ui::toWxString(VIDEAM_VERSION));
+        information.SetCopyright("Copyright (C) 2026 Javier Mellado Sánchez");
+        information.SetLicense(WxFormat(
+            _("Licensed under the GNU General Public License, version 3. You may redistribute and modify this program under its terms. "
+              "It comes WITHOUT ANY WARRANTY. See LICENSE or %s for the full license."),
+            "https://www.gnu.org/licenses/gpl-3.0.html"
+        ));
         wxString description = wxGetTranslation(ui::toWxString(VIDEAM_DESCRIPTION));
         description += "\n";
         description += _("\nwxWidgets version: ");
