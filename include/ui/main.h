@@ -185,8 +185,8 @@ namespace videam::ui {
             void ExpandOutputTable(std::size_t selectedTableIndex);
             std::vector<const media::MediaStream*> SelectedSourceStreams() const;
             std::vector<std::string> SelectedSourceFiles() const;
-            void SelectSourceFile(const std::string& path);
-            void SelectSourceStream(const std::string& path, long streamIndex);
+            void SelectSourceFile(const std::string& path, bool deselectOthers);
+            void SelectSourceStream(const std::string& path, long streamIndex, bool deselectOthers);
             std::vector<std::pair<media::MediaType, std::size_t>> SelectedOutputTracks() const;
             void SelectOutputTrack(media::MediaType type, std::size_t index);
             void DeselectSourceStreamMetadata(const wxTreeItemId& selectedItem);

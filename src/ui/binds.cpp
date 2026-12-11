@@ -280,8 +280,14 @@ namespace videam::ui {
     {
         auto* selectedTable = static_cast<ui::OutputTable*>(event.GetEventObject());
         const auto* selectedRowData = selectedTable->GetRowData(event.GetIndex());
-        if (selectedRowData && !selectedRowData->metadataType) {
+        if (selectedRowData) {
             DeselectOtherOutputSelections(selectedTable);
+            const auto mediaType = media::mediaTypeFor(static_cast<std::size_t>(selectedTable->GetId() - ui::ids::outputTableBase));
+            const auto& tracks = composition_.tracksFor(mediaType);
+            if (selectedRowData->index < tracks.size()) {
+                const auto& stream = tracks[selectedRowData->index].stream;
+                SelectSourceStream(stream.file, stream.index, true);
+            }
             moveControls_.target = MoveControls::Target::OutputTracks;
         }
         else

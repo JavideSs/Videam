@@ -331,7 +331,7 @@ namespace videam::ui {
         return selectedSourceFiles;
     }
 
-    void MainFrame::SelectSourceFile(const std::string& path)
+    void MainFrame::SelectSourceFile(const std::string& path, bool deselectOthers)
     {
         const wxTreeItemId rootItem = sourceControls_.tree->GetRootItem();
         wxTreeItemIdValue cookie;
@@ -339,6 +339,8 @@ namespace videam::ui {
             item.IsOk(); item = sourceControls_.tree->GetNextChild(rootItem, cookie)) {
             const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(item));
             if (itemData && itemData->type == ui::SourceItemDataType::MediaFile && itemData->mediaFile == path) {
+                if (deselectOthers)
+                    sourceControls_.tree->UnselectAll();
                 sourceControls_.tree->SelectItem(item);
                 sourceControls_.tree->EnsureVisible(item);
                 return;
@@ -346,7 +348,7 @@ namespace videam::ui {
         }
     }
 
-    void MainFrame::SelectSourceStream(const std::string& path, long streamIndex)
+    void MainFrame::SelectSourceStream(const std::string& path, long streamIndex, bool deselectOthers)
     {
         const wxTreeItemId rootItem = sourceControls_.tree->GetRootItem();
         wxTreeItemIdValue fileCookie;
@@ -361,6 +363,9 @@ namespace videam::ui {
                 streamItem.IsOk(); streamItem = sourceControls_.tree->GetNextChild(fileItem, streamCookie)) {
                 const auto* streamData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(streamItem));
                 if (streamData && streamData->type == ui::SourceItemDataType::Stream && streamData->streamIndex == streamIndex) {
+                    sourceControls_.tree->Expand(fileItem);
+                    if (deselectOthers)
+                        sourceControls_.tree->UnselectAll();
                     sourceControls_.tree->SelectItem(streamItem);
                     sourceControls_.tree->EnsureVisible(streamItem);
                     return;

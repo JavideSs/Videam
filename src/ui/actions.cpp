@@ -73,7 +73,7 @@ namespace videam::ui {
 
         document_.isDirty = true;
         RefreshSourceTree();
-        SelectSourceFile(selectedSourceFiles.front());
+        SelectSourceFile(selectedSourceFiles.front(), false);
 
         UpdateMoveButtons();
         UpdateWindowTitle();
