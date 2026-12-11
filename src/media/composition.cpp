@@ -108,6 +108,19 @@ namespace videam::media {
         return true;
     }
 
+    bool Composition::moveTrack(MediaType mediaType, std::size_t index, std::size_t newIndex)
+    {
+        auto& tracks = tracksFor(mediaType);
+
+        if (index >= tracks.size() || newIndex >= tracks.size() || index == newIndex)
+            return false;
+
+        auto track = std::move(tracks[index]);
+        tracks.erase(tracks.begin() + index);
+        tracks.insert(tracks.begin() + newIndex, std::move(track));
+        return true;
+    }
+
     bool Composition::removeMediaFile(const std::string& path)
     {
         bool changed = false;

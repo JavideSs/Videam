@@ -1,5 +1,6 @@
 #include "ui/main.h"
 
+#include <algorithm>
 #include <cstddef>
 #include <optional>
 #include <string>
@@ -60,6 +61,7 @@ namespace videam::ui {
             wxLC_REPORT | wxLC_NO_HEADER | wxLC_HRULES | wxLC_VRULES | wxBORDER_SUNKEN
         );
         table->Bind(wxEVT_LIST_ITEM_SELECTED, &MainFrame::OnOutputTablesSelected, this);
+        table->Bind(wxEVT_LIST_ITEM_DESELECTED, &MainFrame::OnOutputTablesDeselected, this);
         table->Bind(wxEVT_LIST_ITEM_RIGHT_CLICK, &MainFrame::OnOutputTablesContextMenu, this);
         table->Bind(wxEVT_LIST_ITEM_ACTIVATED, &MainFrame::OnActivateTrack, this);
 
@@ -153,6 +155,8 @@ namespace videam::ui {
             }
             sourceControls_.tree->Expand(fileItem);
         }
+
+        UpdateMoveButtons();
     }
 
     void MainFrame::RefreshOutputTables()
@@ -231,6 +235,38 @@ namespace videam::ui {
             table->SetColumnWidth(0, wxLIST_AUTOSIZE);
             table->FitLastColumn();
         }
+
+        UpdateMoveButtons();
+    }
+
+    void MainFrame::UpdateMoveButtons()
+    {
+        bool canMoveUp = false;
+        bool canMoveDown = false;
+
+        if (moveControls_.target == MoveControls::Target::LibraryFiles) {
+            const auto selectedSourceFiles = SelectedSourceFiles();
+            if (selectedSourceFiles.size() == 1) {
+                const auto files = mediaLibrary_.files();
+                const auto file = std::find(files.begin(), files.end(), selectedSourceFiles.front());
+                if (file != files.end()) {
+                    const auto index = static_cast<std::size_t>(file - files.begin());
+                    canMoveUp = index > 0;
+                    canMoveDown = index + 1 < files.size();
+                }
+            }
+        }
+        else if (moveControls_.target == MoveControls::Target::OutputTracks) {
+            const auto selectedTracks = SelectedOutputTracks();
+            if (selectedTracks.size() == 1) {
+                const auto [mediaType, index] = selectedTracks.front();
+                canMoveUp = index > 0;
+                canMoveDown = index + 1 < composition_.tracksFor(mediaType).size();
+            }
+        }
+
+        moveControls_.upButton->Enable(canMoveUp);
+        moveControls_.downButton->Enable(canMoveDown);
     }
 
     void MainFrame::ExpandOutputTable(std::size_t selectedTableIndex)
@@ -280,6 +316,60 @@ namespace videam::ui {
         return selectedStreams;
     }
 
+    std::vector<std::string> MainFrame::SelectedSourceFiles() const
+    {
+        std::vector<std::string> selectedSourceFiles;
+
+        wxArrayTreeItemIds selectedItems;
+        sourceControls_.tree->GetSelections(selectedItems);
+        for (const wxTreeItemId item : selectedItems) {
+            const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(item));
+            if (itemData && itemData->type == ui::SourceItemDataType::MediaFile)
+                selectedSourceFiles.push_back(itemData->mediaFile);
+        }
+
+        return selectedSourceFiles;
+    }
+
+    void MainFrame::SelectSourceFile(const std::string& path)
+    {
+        const wxTreeItemId rootItem = sourceControls_.tree->GetRootItem();
+        wxTreeItemIdValue cookie;
+        for (wxTreeItemId item = sourceControls_.tree->GetFirstChild(rootItem, cookie);
+            item.IsOk(); item = sourceControls_.tree->GetNextChild(rootItem, cookie)) {
+            const auto* itemData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(item));
+            if (itemData && itemData->type == ui::SourceItemDataType::MediaFile && itemData->mediaFile == path) {
+                sourceControls_.tree->SelectItem(item);
+                sourceControls_.tree->EnsureVisible(item);
+                return;
+            }
+        }
+    }
+
+    void MainFrame::SelectSourceStream(const std::string& path, long streamIndex)
+    {
+        const wxTreeItemId rootItem = sourceControls_.tree->GetRootItem();
+        wxTreeItemIdValue fileCookie;
+        for (wxTreeItemId fileItem = sourceControls_.tree->GetFirstChild(rootItem, fileCookie);
+            fileItem.IsOk(); fileItem = sourceControls_.tree->GetNextChild(rootItem, fileCookie)) {
+            const auto* fileData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(fileItem));
+            if (!fileData || fileData->type != ui::SourceItemDataType::MediaFile || fileData->mediaFile != path)
+                continue;
+
+            wxTreeItemIdValue streamCookie;
+            for (wxTreeItemId streamItem = sourceControls_.tree->GetFirstChild(fileItem, streamCookie);
+                streamItem.IsOk(); streamItem = sourceControls_.tree->GetNextChild(fileItem, streamCookie)) {
+                const auto* streamData = dynamic_cast<ui::SourceTreeItemData*>(sourceControls_.tree->GetItemData(streamItem));
+                if (streamData && streamData->type == ui::SourceItemDataType::Stream && streamData->streamIndex == streamIndex) {
+                    sourceControls_.tree->SelectItem(streamItem);
+                    sourceControls_.tree->EnsureVisible(streamItem);
+                    return;
+                }
+            }
+            return;
+        }
+    }
+
     std::vector<std::pair<media::MediaType, std::size_t>> MainFrame::SelectedOutputTracks() const
     {
         std::vector<std::pair<media::MediaType, std::size_t>> selectedTracks;
@@ -295,6 +385,19 @@ namespace videam::ui {
         }
 
         return selectedTracks;
+    }
+
+    void MainFrame::SelectOutputTrack(media::MediaType type, std::size_t index)
+    {
+        auto* table = outputControls_.tables[static_cast<std::size_t>(type)].table;
+        for (long row = 0; row < table->GetItemCount(); ++row) {
+            const auto* rowData = table->GetRowData(row);
+            if (rowData && !rowData->metadataType && rowData->index == index) {
+                table->SetItemState(row, wxLIST_STATE_SELECTED, wxLIST_STATE_SELECTED);
+                table->EnsureVisible(row);
+                return;
+            }
+        }
     }
 
     void MainFrame::DeselectSourceStreamMetadata(const wxTreeItemId& selectedItem)
@@ -419,5 +522,7 @@ namespace videam::ui {
         compositionProgress_->Stop();
         compositionProgress_->GetParent()->Layout();
     }
+
+
 
 }

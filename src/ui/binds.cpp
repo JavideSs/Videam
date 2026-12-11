@@ -40,6 +40,7 @@ namespace videam::ui {
         Bind(wxEVT_BUTTON, &MainFrame::OnPreview, this, ui::ids::previewComposition);
         Bind(wxEVT_BUTTON, &MainFrame::OnExport, this, ui::ids::exportComposition);
 
+        Bind(wxEVT_BUTTON, &MainFrame::OnMoveSelection, this, ui::ids::moveSelectionUp, ui::ids::moveSelectionDown);
         Bind(wxEVT_BUTTON, &MainFrame::OnAddSelected, this, ui::ids::addSelectedStreams);
         Bind(wxEVT_BUTTON, &MainFrame::OnRemoveSelected, this, ui::ids::removeSelectedTracks);
         Bind(wxEVT_BUTTON, &MainFrame::OnOutputTableExpanded, this, ui::ids::outputTableExpandedBase, ui::ids::outputTableExpandedBase + outputControls_.tables.size()-1);
@@ -197,6 +198,21 @@ namespace videam::ui {
         }
     }
 
+    void MainFrame::OnMoveSelection(wxCommandEvent& event)
+    {
+        const bool moveUp = event.GetId() == ui::ids::moveSelectionUp;
+        if (moveControls_.target == MoveControls::Target::LibraryFiles)
+            MoveSelectedSourceFile(moveUp);
+        else if (moveControls_.target == MoveControls::Target::OutputTracks)
+            MoveSelectedTrack(moveUp);
+    }
+
+    void MainFrame::OnOutputTableExpanded(wxCommandEvent& event)
+    {
+        const auto tableIndex = static_cast<std::size_t>(event.GetId() - ui::ids::outputTableExpandedBase);
+        ExpandOutputTable(tableIndex);
+    }
+
     void MainFrame::OnAddSelected(wxCommandEvent&)
     {
         AddSelectedStreams();
@@ -220,6 +236,10 @@ namespace videam::ui {
     void MainFrame::OnSourceTreeSelectionChanged(wxTreeEvent& event)
     {
         DeselectSourceStreamMetadata(event.GetItem());
+        moveControls_.target = SelectedSourceFiles().empty()
+            ? MoveControls::Target::None
+            : MoveControls::Target::LibraryFiles;
+        UpdateMoveButtons();
         event.Skip();
     }
 
@@ -260,14 +280,18 @@ namespace videam::ui {
     {
         auto* selectedTable = static_cast<ui::OutputTable*>(event.GetEventObject());
         const auto* selectedRowData = selectedTable->GetRowData(event.GetIndex());
-        if (selectedRowData && !selectedRowData->metadataType)
+        if (selectedRowData && !selectedRowData->metadataType) {
             DeselectOtherOutputSelections(selectedTable);
+            moveControls_.target = MoveControls::Target::OutputTracks;
+        }
+        else
+            moveControls_.target = MoveControls::Target::None;
+        UpdateMoveButtons();
     }
 
-    void MainFrame::OnOutputTableExpanded(wxCommandEvent& event)
+    void MainFrame::OnOutputTablesDeselected(wxListEvent&)
     {
-        const auto tableIndex = static_cast<std::size_t>(event.GetId() - ui::ids::outputTableExpandedBase);
-        ExpandOutputTable(tableIndex);
+        UpdateMoveButtons();
     }
 
     void MainFrame::OnOutputTablesContextMenu(wxListEvent& event)

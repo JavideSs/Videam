@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videam\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 15:50+0100\n"
+"POT-Creation-Date: 2026-12-11 12:59+0100\n"
 "PO-Revision-Date: 2026-12-08 17:36+0100\n"
 "Last-Translator: Videam contributors\n"
 "Language-Team: English\n"
@@ -172,8 +172,8 @@ msgid "The file \"%s\" contains no media streams."
 msgstr "The file \"%s\" contains no media streams."
 
 #: D:/Proyectos/Videam/src/ui/actions.cpp:18
-#: D:/Proyectos/Videam/src/ui/actions.cpp:63
-#: D:/Proyectos/Videam/src/ui/actions.cpp:75
+#: D:/Proyectos/Videam/src/ui/actions.cpp:110
+#: D:/Proyectos/Videam/src/ui/actions.cpp:122
 msgid "Could not add"
 msgstr "Could not add"
 
@@ -182,48 +182,48 @@ msgid "The file is not in the library."
 msgstr "The file is not in the library."
 
 #: D:/Proyectos/Videam/src/ui/actions.cpp:40
-#: D:/Proyectos/Videam/src/ui/actions.cpp:98
+#: D:/Proyectos/Videam/src/ui/actions.cpp:145
 msgid "Could not remove"
 msgstr "Could not remove"
 
-#: D:/Proyectos/Videam/src/ui/actions.cpp:62
+#: D:/Proyectos/Videam/src/ui/actions.cpp:109
 msgid "Select a file or track from the library."
 msgstr "Select a file or track from the library."
 
-#: D:/Proyectos/Videam/src/ui/actions.cpp:97
+#: D:/Proyectos/Videam/src/ui/actions.cpp:144
 msgid "Select one or more tracks from the composition."
 msgstr "Select one or more tracks from the composition."
 
-#: D:/Proyectos/Videam/src/ui/actions.cpp:154
+#: D:/Proyectos/Videam/src/ui/actions.cpp:201
 msgid "Preview failed"
 msgstr "Preview failed"
 
-#: D:/Proyectos/Videam/src/ui/actions.cpp:161
+#: D:/Proyectos/Videam/src/ui/actions.cpp:208
 msgid "preview"
 msgstr "preview"
 
-#: D:/Proyectos/Videam/src/ui/actions.cpp:173
+#: D:/Proyectos/Videam/src/ui/actions.cpp:220
 msgid "Export failed"
 msgstr "Export failed"
 
-#: D:/Proyectos/Videam/src/ui/actions.cpp:181
+#: D:/Proyectos/Videam/src/ui/actions.cpp:228
 msgid "The file was created successfully."
 msgstr "The file was created successfully."
 
-#: D:/Proyectos/Videam/src/ui/actions.cpp:182
+#: D:/Proyectos/Videam/src/ui/actions.cpp:229
 msgid "Export complete"
 msgstr "Export complete"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:69
+#: D:/Proyectos/Videam/src/ui/binds.cpp:70
 msgid "Open Videam project"
 msgstr "Open Videam project"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:71
+#: D:/Proyectos/Videam/src/ui/binds.cpp:72
 #: D:/Proyectos/Videam/src/ui/project.cpp:84
 msgid "Videam projects (*.vproj)|*.vproj"
 msgstr "Videam projects (*.vproj)|*.vproj"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:115
+#: D:/Proyectos/Videam/src/ui/binds.cpp:116
 msgid ""
 "\n"
 "wxWidgets version: "
@@ -231,7 +231,7 @@ msgstr ""
 "\n"
 "wxWidgets version: "
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:117
+#: D:/Proyectos/Videam/src/ui/binds.cpp:118
 msgid ""
 "\n"
 "FFmpeg version: "
@@ -239,71 +239,71 @@ msgstr ""
 "\n"
 "FFmpeg version: "
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:134
+#: D:/Proyectos/Videam/src/ui/binds.cpp:135
 msgid "Could not save the language preference."
 msgstr "Could not save the language preference."
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:135
-#: D:/Proyectos/Videam/src/ui/binds.cpp:144
+#: D:/Proyectos/Videam/src/ui/binds.cpp:136
+#: D:/Proyectos/Videam/src/ui/binds.cpp:145
 #: D:/Proyectos/Videam/src/ui/main.cpp:40
-#: D:/Proyectos/Videam/src/ui/view.cpp:217
+#: D:/Proyectos/Videam/src/ui/view.cpp:222
 msgid "Language"
 msgstr "Language"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:143
+#: D:/Proyectos/Videam/src/ui/binds.cpp:144
 msgid "Restart Videam to apply the language change."
 msgstr "Restart Videam to apply the language change."
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:153
+#: D:/Proyectos/Videam/src/ui/binds.cpp:154
 #: D:/Proyectos/Videam/src/ui/main.cpp:74
 msgid "Add media files"
 msgstr "Add media files"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:155
+#: D:/Proyectos/Videam/src/ui/binds.cpp:156
 msgid "All files (*.*)|*.*"
 msgstr "All files (*.*)|*.*"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:181
+#: D:/Proyectos/Videam/src/ui/binds.cpp:182
 msgid "Save composition"
 msgstr "Save composition"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:183
+#: D:/Proyectos/Videam/src/ui/binds.cpp:184
 msgid "composition"
 msgstr "composition"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:185
+#: D:/Proyectos/Videam/src/ui/binds.cpp:186
 msgid "Matroska (*.mkv)|*.mkv|"
 msgstr "Matroska (*.mkv)|*.mkv|"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:233
+#: D:/Proyectos/Videam/src/ui/binds.cpp:253
 msgid "Add to composition"
 msgstr "Add to composition"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:239
+#: D:/Proyectos/Videam/src/ui/binds.cpp:259
 msgid "Remove from available media files"
 msgstr "Remove from available media files"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:244
+#: D:/Proyectos/Videam/src/ui/binds.cpp:264
 msgid "Show in file manager"
 msgstr "Show in file manager"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:247
+#: D:/Proyectos/Videam/src/ui/binds.cpp:267
 msgid "folder"
 msgstr "folder"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:249
+#: D:/Proyectos/Videam/src/ui/binds.cpp:269
 msgid "Open"
 msgstr "Open"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:252
+#: D:/Proyectos/Videam/src/ui/binds.cpp:272
 msgid "file"
 msgstr "file"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:284
+#: D:/Proyectos/Videam/src/ui/binds.cpp:308
 msgid "Set as default"
 msgstr "Set as default"
 
-#: D:/Proyectos/Videam/src/ui/binds.cpp:294
+#: D:/Proyectos/Videam/src/ui/binds.cpp:318
 msgid "Remove from composition"
 msgstr "Remove from composition"
 
@@ -406,28 +406,36 @@ msgstr "Compose and export"
 msgid "Available media files and streams"
 msgstr "Available media files and streams"
 
-#: D:/Proyectos/Videam/src/ui/main.cpp:106
+#: D:/Proyectos/Videam/src/ui/main.cpp:108
+msgid "Move the selected item up"
+msgstr "Move the selected item up"
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:112
+msgid "Move the selected item down"
+msgstr "Move the selected item down"
+
+#: D:/Proyectos/Videam/src/ui/main.cpp:115
 msgid "Add"
 msgstr "Add"
 
-#: D:/Proyectos/Videam/src/ui/main.cpp:108
+#: D:/Proyectos/Videam/src/ui/main.cpp:117
 msgid "Add the selected files or streams"
 msgstr "Add the selected files or streams"
 
-#: D:/Proyectos/Videam/src/ui/main.cpp:109
+#: D:/Proyectos/Videam/src/ui/main.cpp:118
 msgid "Remove"
 msgstr "Remove"
 
-#: D:/Proyectos/Videam/src/ui/main.cpp:111
+#: D:/Proyectos/Videam/src/ui/main.cpp:120
 msgid "Remove the selected streams from the composition"
 msgstr "Remove the selected streams from the composition"
 
-#: D:/Proyectos/Videam/src/ui/main.cpp:115
+#: D:/Proyectos/Videam/src/ui/main.cpp:124
 msgid "Final composition"
 msgstr "Final composition"
 
-#: D:/Proyectos/Videam/src/ui/main.cpp:124
-#: D:/Proyectos/Videam/src/ui/view.cpp:248
+#: D:/Proyectos/Videam/src/ui/main.cpp:134
+#: D:/Proyectos/Videam/src/ui/view.cpp:285
 msgid "Show only this section"
 msgstr "Show only this section"
 
@@ -447,125 +455,125 @@ msgstr "Could not save project"
 msgid "Save Videam project"
 msgstr "Save Videam project"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:79
+#: D:/Proyectos/Videam/src/ui/view.cpp:81
 #, c-format
 msgid "%zu media file"
 msgid_plural "%zu media files"
 msgstr[0] "%zu media file"
 msgstr[1] "%zu media files"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:83
+#: D:/Proyectos/Videam/src/ui/view.cpp:85
 #, c-format
 msgid "%zu available stream"
 msgid_plural "%zu available streams"
 msgstr[0] "%zu available stream"
 msgstr[1] "%zu available streams"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:86
+#: D:/Proyectos/Videam/src/ui/view.cpp:88
 #, c-format
 msgid "%s, %s"
 msgstr "%s, %s"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:112
+#: D:/Proyectos/Videam/src/ui/view.cpp:114
 #, c-format
 msgid "Stream %d %s"
 msgstr "Stream %d %s"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:125
+#: D:/Proyectos/Videam/src/ui/view.cpp:127
 #, c-format
 msgid "Codec: %s"
 msgstr "Codec: %s"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:131
+#: D:/Proyectos/Videam/src/ui/view.cpp:133
 #, c-format
 msgid "Details: %s"
 msgstr "Details: %s"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:137
+#: D:/Proyectos/Videam/src/ui/view.cpp:139
 #, c-format
 msgid "Default: %s"
 msgstr "Default: %s"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:137
-#: D:/Proyectos/Videam/src/ui/view.cpp:212
+#: D:/Proyectos/Videam/src/ui/view.cpp:139
+#: D:/Proyectos/Videam/src/ui/view.cpp:217
 msgid "Yes"
 msgstr "Yes"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:137
-#: D:/Proyectos/Videam/src/ui/view.cpp:212
+#: D:/Proyectos/Videam/src/ui/view.cpp:139
+#: D:/Proyectos/Videam/src/ui/view.cpp:217
 msgid "No"
 msgstr "No"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:143
+#: D:/Proyectos/Videam/src/ui/view.cpp:145
 #, c-format
 msgid "Language: %s"
 msgstr "Language: %s"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:149
+#: D:/Proyectos/Videam/src/ui/view.cpp:151
 #, fuzzy, c-format
 msgid "Title: %s"
 msgstr "Title"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:178
+#: D:/Proyectos/Videam/src/ui/view.cpp:183
 #, c-format
 msgid " (%zu)"
 msgstr " (%zu)"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:184
+#: D:/Proyectos/Videam/src/ui/view.cpp:189
 #, c-format
 msgid "Stream %zu default"
 msgstr "Stream %zu default"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:185
+#: D:/Proyectos/Videam/src/ui/view.cpp:190
 msgid "No default"
 msgstr "No default"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:193
+#: D:/Proyectos/Videam/src/ui/view.cpp:198
 #, c-format
 msgid "Stream %zu"
 msgstr "Stream %zu"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:194
+#: D:/Proyectos/Videam/src/ui/view.cpp:199
 #, c-format
 msgid "(Stream %d) "
 msgstr "(Stream %d) "
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:199
+#: D:/Proyectos/Videam/src/ui/view.cpp:204
 msgid "Codec"
 msgstr "Codec"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:205
+#: D:/Proyectos/Videam/src/ui/view.cpp:210
 msgid "Details"
 msgstr "Details"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:211
+#: D:/Proyectos/Videam/src/ui/view.cpp:216
 msgid "Default"
 msgstr "Default"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:223
+#: D:/Proyectos/Videam/src/ui/view.cpp:228
 msgid "Title"
 msgstr "Title"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:249
+#: D:/Proyectos/Videam/src/ui/view.cpp:286
 msgid "Show all sections"
 msgstr "Show all sections"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:249
+#: D:/Proyectos/Videam/src/ui/view.cpp:286
 msgid "Expand this section"
 msgstr "Expand this section"
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:395
+#: D:/Proyectos/Videam/src/ui/view.cpp:500
 msgid "Composing preview..."
 msgstr "Composing preview..."
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:395
+#: D:/Proyectos/Videam/src/ui/view.cpp:500
 msgid "Composing..."
 msgstr "Composing..."
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:403
+#: D:/Proyectos/Videam/src/ui/view.cpp:508
 msgid "Generating preview..."
 msgstr "Generating preview..."
 
-#: D:/Proyectos/Videam/src/ui/view.cpp:403
+#: D:/Proyectos/Videam/src/ui/view.cpp:508
 msgid "Exporting..."
 msgstr "Exporting..."

@@ -44,23 +44,25 @@ namespace videam::ui {
             inline constexpr int addMediaFiles = wxID_HIGHEST + 9;
             inline constexpr int previewComposition = wxID_HIGHEST + 10;
             inline constexpr int exportComposition = wxID_HIGHEST + 11;
-            inline constexpr int addSelectedStreams = wxID_HIGHEST + 12;
-            inline constexpr int removeSelectedTracks = wxID_HIGHEST + 13;
+            inline constexpr int moveSelectionUp = wxID_HIGHEST + 12;
+            inline constexpr int moveSelectionDown = wxID_HIGHEST + 13;
+            inline constexpr int addSelectedStreams = wxID_HIGHEST + 14;
+            inline constexpr int removeSelectedTracks = wxID_HIGHEST + 15;
 
-            inline constexpr int showMediaFile = wxID_HIGHEST + 14;
-            inline constexpr int openMediaFile = wxID_HIGHEST + 15;
-            inline constexpr int removeMediaFile = wxID_HIGHEST + 16;
-            inline constexpr int setDefaultTrack = wxID_HIGHEST + 17;
-            inline constexpr int removeTrack = wxID_HIGHEST + 18;
+            inline constexpr int showMediaFile = wxID_HIGHEST + 16;
+            inline constexpr int openMediaFile = wxID_HIGHEST + 17;
+            inline constexpr int removeMediaFile = wxID_HIGHEST + 18;
+            inline constexpr int setDefaultTrack = wxID_HIGHEST + 19;
+            inline constexpr int removeTrack = wxID_HIGHEST + 20;
 
             // Composition worker events
-            inline constexpr int compositionWritingStarted = wxID_HIGHEST + 19;
-            inline constexpr int compositionOperationCompleted = wxID_HIGHEST + 20;
+            inline constexpr int compositionWritingStarted = wxID_HIGHEST + 21;
+            inline constexpr int compositionOperationCompleted = wxID_HIGHEST + 22;
 
             // Language.
-            inline constexpr int languageBase = wxID_HIGHEST + 21; // Uses one ID per language option.
+            inline constexpr int languageBase = wxID_HIGHEST + 23; // Uses one ID per language option.
 
-            inline constexpr int firstFreeId = languageBase + 3;
+            inline constexpr int firstFreeId = languageBase + 1;
         }
 
     class MainFrame : public wxFrame {
@@ -99,7 +101,14 @@ namespace videam::ui {
             };
             SourceControls sourceControls_;
 
-            ui::ProgressWidget* compositionProgress_ = nullptr;
+            struct MoveControls {
+                enum class Target { None, LibraryFiles, OutputTracks };
+
+                wxButton* upButton = nullptr;
+                wxButton* downButton = nullptr;
+                Target target = Target::None;
+            };
+            MoveControls moveControls_;
 
             struct OutputControls {
                 struct TableControls {
@@ -114,6 +123,8 @@ namespace videam::ui {
                 int expandedTable = -1;
             };
             OutputControls outputControls_;
+
+            ui::ProgressWidget* compositionProgress_ = nullptr;
 
             void BuildMenuBar();
 
@@ -137,16 +148,18 @@ namespace videam::ui {
             void OnAddMediaFiles(wxCommandEvent& event);
             void OnPreview(wxCommandEvent& event);
             void OnExport(wxCommandEvent& event);
+            void OnMoveSelection(wxCommandEvent& event);
             void OnAddSelected(wxCommandEvent& event);
             void OnRemoveSelected(wxCommandEvent& event);
+            void OnOutputTableExpanded(wxCommandEvent& event);
             void OnCompositionWritingStarted(wxThreadEvent& event);
             void OnCompositionOperationCompleted(wxThreadEvent& event);
             void OnSourceTreeSelectionChanged(wxTreeEvent& event);
             void OnSourceTreeContextMenu(wxTreeEvent& event);
             void OnOutputTablesSelected(wxListEvent& event);
+            void OnOutputTablesDeselected(wxListEvent& event);
             void OnOutputTablesContextMenu(wxListEvent& event);
             void OnActivateTrack(wxListEvent& event);
-            void OnOutputTableExpanded(wxCommandEvent& event);
 
             bool CanCompose() const;
             bool ValidateForCompose();
@@ -155,6 +168,8 @@ namespace videam::ui {
             bool PrepareForClose();
             bool OpenWithDefaultApplication(const wxString& path, const wxString& itemType);
 
+            void MoveSelectedSourceFile(bool moveUp);
+            void MoveSelectedTrack(bool moveUp);
             void AddSelectedStreams();
             void RemoveSelectedTracks();
             void StartCompositionOperation(const std::string& outputPath, CompositionOperationType type);
@@ -166,9 +181,14 @@ namespace videam::ui {
             ui::OutputTable* CreateOutputTable(wxWindow* parent, std::size_t typeIndex);
             void RefreshSourceTree();
             void RefreshOutputTables();
+            void UpdateMoveButtons();
             void ExpandOutputTable(std::size_t selectedTableIndex);
             std::vector<const media::MediaStream*> SelectedSourceStreams() const;
+            std::vector<std::string> SelectedSourceFiles() const;
+            void SelectSourceFile(const std::string& path);
+            void SelectSourceStream(const std::string& path, long streamIndex);
             std::vector<std::pair<media::MediaType, std::size_t>> SelectedOutputTracks() const;
+            void SelectOutputTrack(media::MediaType type, std::size_t index);
             void DeselectSourceStreamMetadata(const wxTreeItemId& selectedItem);
             void DeselectOtherOutputSelections(ui::OutputTable* selectedTable);
             const ui::SourceTreeItemData* PrepareSourceContextMenu(const wxTreeItemId& item);

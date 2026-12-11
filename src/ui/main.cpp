@@ -99,17 +99,26 @@ namespace videam::ui {
         sourceControls_.tree = CreateSourceTree(panel);
         sourceColumn->Add(sourceControls_.tree, 1, wxEXPAND | wxALL, FromDIP(5));
 
-        // : Transfer buttons column
-        auto* transferColumn = new wxBoxSizer(wxVERTICAL);
-        compositionArea->Add(transferColumn, 0, wxEXPAND | wxALIGN_CENTER_VERTICAL, FromDIP(5));
-        transferColumn->AddStretchSpacer(1);
+        // : Control buttons column
+        auto* controlColumn = new wxBoxSizer(wxVERTICAL);
+        compositionArea->Add(controlColumn, 0, wxEXPAND | wxALIGN_CENTER_VERTICAL, FromDIP(5));
+        controlColumn->AddStretchSpacer(1);
+        moveControls_.upButton = new wxButton(panel, ui::ids::moveSelectionUp, ui::toWxString("↑"));
+        controlColumn->Add(moveControls_.upButton, 0, wxEXPAND | wxBOTTOM, FromDIP(2));
+        moveControls_.upButton->SetToolTip(_("Move the selected item up"));
+        moveControls_.upButton->Disable();
+        moveControls_.downButton = new wxButton(panel, ui::ids::moveSelectionDown, ui::toWxString("↓"));
+        controlColumn->Add(moveControls_.downButton, 0, wxEXPAND | wxTOP, FromDIP(2));
+        moveControls_.downButton->SetToolTip(_("Move the selected item down"));
+        moveControls_.downButton->Disable();
+        controlColumn->AddSpacer(FromDIP(20));
         auto* addButton = new wxButton(panel, ui::ids::addSelectedStreams, _("Add") + ui::toWxString(" →"));
-        transferColumn->Add(addButton, 0, wxEXPAND | wxBOTTOM, FromDIP(5));
+        controlColumn->Add(addButton, 0, wxEXPAND | wxBOTTOM, FromDIP(2));
         addButton->SetToolTip(_("Add the selected files or streams"));
         auto* removeButton = new wxButton(panel, ui::ids::removeSelectedTracks, ui::toWxString("← ") + _("Remove"));
-        transferColumn->Add(removeButton, 0, wxEXPAND | wxTOP, FromDIP(5));
+        controlColumn->Add(removeButton, 0, wxEXPAND | wxTOP, FromDIP(2));
         removeButton->SetToolTip(_("Remove the selected streams from the composition"));
-        transferColumn->AddStretchSpacer(1);
+        controlColumn->AddStretchSpacer(1);
 
         // : Output column
         outputControls_.columnSizer = new wxStaticBoxSizer(wxVERTICAL, panel, _("Final composition"));

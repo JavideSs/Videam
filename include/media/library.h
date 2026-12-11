@@ -22,6 +22,8 @@ namespace videam::media {
 
             bool removeFile(const std::string& path);
 
+            bool moveFile(const std::string& path, std::size_t newIndex);
+
             void clear();
 
         private:

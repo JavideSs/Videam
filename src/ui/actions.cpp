@@ -54,6 +54,53 @@ namespace videam::ui {
         return true;
     }
 
+    void MainFrame::MoveSelectedSourceFile(bool moveUp)
+    {
+        const auto selectedSourceFiles = SelectedSourceFiles();
+        if (selectedSourceFiles.size() != 1)
+            return;
+
+        const auto files = mediaLibrary_.files();
+        const auto file = std::find(files.begin(), files.end(), selectedSourceFiles.front());
+        const auto currentIndex = static_cast<std::size_t>(file - files.begin());
+
+        if (file == files.end() || (moveUp && currentIndex == 0) || (!moveUp && currentIndex + 1 >= files.size()))
+            return;
+
+        const std::size_t newIndex = moveUp ? currentIndex - 1 : currentIndex + 1;
+        if (!mediaLibrary_.moveFile(selectedSourceFiles.front(), newIndex))
+            return;
+
+        document_.isDirty = true;
+        RefreshSourceTree();
+        SelectSourceFile(selectedSourceFiles.front());
+
+        UpdateMoveButtons();
+        UpdateWindowTitle();
+    }
+
+    void MainFrame::MoveSelectedTrack(bool moveUp)
+    {
+        const auto selectedTracks = SelectedOutputTracks();
+        if (selectedTracks.size() != 1)
+            return;
+
+        const auto [mediaType, index] = selectedTracks.front();
+        if ((moveUp && index == 0) || (!moveUp && index + 1 >= composition_.tracksFor(mediaType).size()))
+            return;
+
+        const std::size_t newIndex = moveUp ? index - 1 : index + 1;
+        if (!composition_.moveTrack(mediaType, index, newIndex))
+            return;
+
+        document_.isDirty = true;
+        RefreshOutputTables();
+        SelectOutputTrack(mediaType, newIndex);
+
+        UpdateMoveButtons();
+        UpdateWindowTitle();
+    }
+
     void MainFrame::AddSelectedStreams()
     {
         const auto selectedStreams = SelectedSourceStreams();

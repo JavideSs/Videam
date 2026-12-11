@@ -41,6 +41,8 @@ namespace videam::media {
 
             bool removeTrack(MediaType mediaType, std::size_t index);
 
+            bool moveTrack(MediaType mediaType, std::size_t index, std::size_t newIndex);
+
             bool removeMediaFile(const std::string& path);
 
             bool compose(const std::string& outputPath, std::string& error, const std::function<void()>& onWritingStarted = {}) const;
